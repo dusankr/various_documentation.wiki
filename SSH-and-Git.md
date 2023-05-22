@@ -2,7 +2,11 @@
 
 # Table of content
 
-[[_TOC_]]
+__TOC__
+
+<!--
+
+
 
 # Getting started - list of steps
 
@@ -355,5 +359,7 @@ If you need to access remote repositories outside the LANL network, you will nee
 [^4]: When naming your SSH key, you can use a format like `name_id_rsa_gitlab_computerID`, where `name` can be your nickname or surname, `id_rsa` indicates the type of key, `gitlab` is optional if you have SSH keys for multiple services, and `computerID` is a simple description of the computer. It is important not to use the same SSH key on multiple computers.
 
 [^5]: The ability to create personal access tokens without expiry was deprecated in GitLab 15.4 and is planned for removal in GitLab 16.0. When this ability is removed, existing personal access tokens without an expiry are planned to have an expiry added. Keep this in mind when creating personal access tokens, as they may expire in the future.
+
+-->
 
 [Return to the main page](home.md)
