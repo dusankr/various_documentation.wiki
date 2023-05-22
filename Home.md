@@ -1,5 +1,5 @@
 # Table of content
-[[_TOC_]]
+__TOC__
 
 # TODO list
 - [x] TODO Describe how to clone repository with CMD/GitBash and SourceTree
