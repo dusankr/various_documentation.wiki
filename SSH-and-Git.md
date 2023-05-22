@@ -1,4 +1,4 @@
-[Return to the main page](home.md)
+[Return to the main page](home)
 
 # Table of content
 
@@ -362,4 +362,4 @@ If you need to access remote repositories outside the LANL network, you will nee
 
 -->
 
-[Return to the main page](home.md)
+[Return to the main page](home)
