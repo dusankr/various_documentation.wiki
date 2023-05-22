@@ -1,4 +1,4 @@
-[Return to the main page](home.md)
+[Return to the main page](home)
 
 # Table of content
 [[_TOC_]]
@@ -174,4 +174,4 @@ u 0: 10         # universe 0 is renamed to 10
 - without proper description
 - `remh` replace cell complement operators `#` with current geometry description?
 
-[Return to the main page](home.md)
+[Return to the main page](home)
