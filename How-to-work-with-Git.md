@@ -1,4 +1,4 @@
-[Return to the main page](home.md)
+[Return to the main page](home)
 
 # Table of Content
 
@@ -213,4 +213,4 @@ git reset --keep [commit]
 - https://www.codementor.io/@citizen428/10-common-git-problems-fix-aajv0katd
 - 
 
-[Return to the main page](home.md)
+[Return to the main page](home)
