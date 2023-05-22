@@ -1,4 +1,4 @@
-[Return to the main page](home.md)
+[Return to the main page](home)
 
 # Table of content
 
@@ -280,4 +280,4 @@ conda env remove --prefix /path/to/env_folder
 
 Note that deleting an environment will permanently remove all packages and data associated with that environment. Be sure to backup any important data before deleting an environment.
 
-[Return to the main page](home.md)
+[Return to the main page](home)
