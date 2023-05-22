@@ -13,25 +13,13 @@
 - [x] create group [Wiki](https://docs.gitlab.com/ee/user/project/wiki/index.html)?
 - [x] make a list of useful MCNP python packages (all from my list + mat MCNP, P-study, etc.) and describe how to use them
 
-<!--
-# List of Readme-files.md
-* [This file](./README.md)
-* [SSH settings and Treeview connection](./readme_files/README-ssh.md)
-* [Git settings and basic use](./readme_files/README-git.md)
-* [MCNP repositories and tips](./readme_files/README-packages.md)
-* [Clusters access description](./readme_files/README-clusters.md)
--->
-
-
 
 # Content of this Wiki manual
 - [Home page](home)
-- [SSH&Git settings](SSH-and-Git-settings-to-access-LANL-GitLab-repository)
-- [clusters settings](Clusters)
+- [SSH&Git settings](SSH-and-Git)
 - [Work with Git](How-to-work-with-Git)
 - [MCNP packages](List-of-MCNP-auxiliary-packages)
 - [Conda environments](Conda-environments)
-- [MCNP 2D tally plotter](MCNP-2D-tally-plot)
 
 # Useful links
 
