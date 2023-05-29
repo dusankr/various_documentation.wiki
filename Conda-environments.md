@@ -52,20 +52,20 @@ The most simple figure definition:
 
 ## Conda configuration
 
-Before start of Conda using is necessary to create and set up `.condarc` configuration file.
-This works similarly to `.gitconfig` configuration file. There are plenty of possible settings, but
-for our purpose, it is important to set proxy for conda. Without that is impossible to download and install
-new packages. More detail on [.condarc](https://conda.io/projects/conda/en/latest/user-guide/configuration/use-condarc.html).
+Before start of Conda using is possible to create and set up `.condarc` configuration file.
+This works similarly to `.gitconfig` configuration file. There are plenty of possible settings. 
+
+A very usefull could be to set a proxy servers directly for conda. More detail on [.condarc](https://conda.io/projects/conda/en/latest/user-guide/configuration/use-condarc.html).
 
 Example of `.condarc` proxy settings:
 
 ```
 proxy_servers:
-    http: proxyout2.lanl.gov:8080
-    https: proxyout2.lanl.gov:8080
+    http: proxyout.example.com:8080
+    https: proxyout.example.com:8080
 ```
 
-## Creating an Environment
+## Creation of an Environment
 
 To create a new environment with Conda, you can use the following command:
 
