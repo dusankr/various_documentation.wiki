@@ -2,7 +2,6 @@
 
 # Table of content
 
-[[_TOC_]]
 
 # External links (what is Conda-Miniconda-Anaconda, why and how to use them)
 

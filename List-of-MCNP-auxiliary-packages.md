@@ -1,7 +1,7 @@
 [Return to the main page](home)
 
 # Table of content
-[[_TOC_]]
+
 
 # TODO list
 - [x] add a list of interesting packages
@@ -18,7 +18,7 @@
 2. Numjuggler
     - [GitHub link](https://github.com/inr-kit/numjuggler)
     - command line tool to rename cells, surfaces, materials and universes in MCNP input files. [See docs](https://numjuggler.readthedocs.io)
-    - more details in [Numjuggler chapter](##-Numjuggler-commands-description)
+    - more details in [Numjuggler chapter](#numjuggler-commands-description)
 
 3. MatMCNP
     - [GitHub link](https://github.com/sandialabs/MatMCNP)

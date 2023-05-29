@@ -2,17 +2,10 @@
 
 # Table of content
 
-__TOC__
-
-<!--
-
-
 
 # Getting started - list of steps
 
-1. Apply for access to LANL GitLab by following the [instructions](https://int.lanl.gov/org/ddste/aldsc/ccs/applied-computer-science-ccs-7/access-request-process.shtml).
-
-2. There are two ways to connect to a remote repository like GitLab or GitHub:
+1. There are two recommended ways to connect to a remote repository like GitLab or GitHub:
     - Establish an [SSH connection](https://docs.gitlab.com/ee/user/ssh.html) (detailed instructions in the section below).
     - Use Personal Access [Tokens](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html#creating-a-personal-access-token) - POS (detailed instructions in the section below).
 3. Install Git, which comes pre-installed on Linux and Mac machines, or install a Git GUI client along with Git. After installation:
@@ -33,7 +26,7 @@ __TOC__
 
 ## Establishing SSH Connection and Basic Configuration
 
-This manual is based on the [GitLab docs](https://docs.gitlab.com/ee/user/ssh.html" target="_new), where you can find more detailed information. Here are some key steps described in the following subsections.
+This manual is based on the [GitLab docs](https://docs.gitlab.com/ee/user/ssh.html), where you can find more detailed information. Here are some key steps described in the following subsections.
 
 1. Create an SSH key pair.
 2. Create an `.ssh` config file.
@@ -47,7 +40,7 @@ To use SSH for connecting with GitLab, you'll need the OpenSSH client installed 
 GitLab and GitHub support several types of SSH keys, but this manual will provide examples using an RSA key with a size of at least 2048 bits. Once you've verified that OpenSSH is installed and up to date, you can generate a new key pair by running the following command in your terminal:
 
 ```
-ssh-keygen -t rsa -b 4096 -C "your_email@lanl.gov or different comment" -f ~/.ssh/<personal_key_name>
+ssh-keygen -t rsa -b 4096 -C "your_email@email.com or different comment" -f ~/.ssh/<personal_key_name>
 ```
 
 If you're using Windows, the path to the `.ssh` folder may be different, such as `C:\Users\user_folder\.ssh\name_id_rsa_gitlab_computerID`.
@@ -105,8 +98,7 @@ If you're using macOS, you can store your SSH key passphrase in the Keychain, so
 3. Enter your key passphrase when prompted.
 
 Note:
-If this fails,
-make sure you are using Apple's version of /usr/bin/ssh-add and not something
+If this fails, make sure you are using Apple's version of /usr/bin/ssh-add and not something 
 installed with brew etc. You can check it with `which ssh-add` command.
 
 ### Configure SSH via .config file
@@ -128,7 +120,7 @@ Open the config file with your preferred text editor and add the following lines
 Host *           #  * - this option means for all hosts
     UseKeychain yes     # this option works only at macOS (tells to SHH client where to find the key passphrase)
     AddKeysToAgent yes  # Specifies whether keys should be automatically added to a running ssh-agent
-    IdentityFile ~/.ssh/name_id_rsa_gitlab-lanl_pcID    # path to 1. SSH private key
+    IdentityFile ~/.ssh/name_id_rsa_gitlab_pcID    # path to 1. SSH private key
     IdentityFile ~/.ssh/name_id_rsa_github_pcID    # path to 2. SSH private key
 ```
 
@@ -141,7 +133,7 @@ This part is similar to the previous subsection. The main changes are caused by 
 ```
 Host *           #  * - this option means for all hosts
     AddKeysToAgent yes     # Specifies whether keys should be automatically added to a running ssh-agent
-    IdentityFile C:\Users\367334\.ssh\name_id_rsa_gitlab-lanl_pcID    # path to 1. SSH private key
+    IdentityFile C:\Users\367334\.ssh\name_id_rsa_gitlab_pcID    # path to 1. SSH private key
     IdentityFile C:\Users\367334\.ssh\name_id_rsa_github_pcID    # path to 2. SSH private key
 ```
 
@@ -150,16 +142,14 @@ Host *           #  * - this option means for all hosts
 This section provides the steps to verify that you can connect to your GitLab account through SSH. These steps are based on the official [GitLab Docs](https://docs.gitlab.com/ee/user/ssh.html#verify-that-you-can-connect):
 
 1. To ensure that you are connecting to the correct server, check the server's SSH host key fingerprints. You can find the SSH host key fingerprints documentation for:
-
    - GitLab.com by referring to their documentation on SSH host key fingerprints.
    - GitLab.com or another GitLab instance by visiting `gitlab.example.com/help/instance_configuration#ssh-host-keys-fingerprints` where `gitlab.example.com` refers to `gitlab.com` (for GitLab.com) or the address of the GitLab instance.
-2. Open a terminal and run the following command, where `gitlab.com` should be replaced with the URL of your GitLab instance (`gitlab.lanl.gov`):
 
+2. Open a terminal and run the following command, where `gitlab.com` should be replaced with the URL of your GitLab instance (`gitlab.company.com`):
    ```
    ssh -T git@gitlab.com
    ```
 3. If this is your first time connecting, you should verify the authenticity of the GitLab host. If you see a message like the following, type `yes` and press `Enter`. This will store the public key of the remote repository in `~/.ssh/known_hosts`.
-
    ```
    The authenticity of host 'gitlab.example.com (35.231.145.151)' can't be established.
    ECDSA key fingerprint is SHA256:HbW3g8zUjNSksFbqTiUWPWg2Bq1x8xdGUrliXFzSnUw.
@@ -178,16 +168,16 @@ ssh -Tvvv git@gitlab.example.com
 
 There are numerous ways to configure Git using the `.gitconfig` file. The examples below provide settings for three cases:
 
-1. Accessing only `gitlab.lanl.gov` is described in the section at the [bottom](### Only GitLab LANL repository at macOS or Windows)
-2. Accessing only remote repositories outside the LANL network (GitHub.com, GitLab.com, etc.), an example is in the section
-   at the [bottom](### Only remote repositories outside the LANL network at macOS or Windows) of this page
-3. Accessing `gitlab.lanl.gov` and remote repositories outside the LANL network.
+1. Accessing only private repository server is described in the section at the [bottom](#accessing-only-the-private-repository-on-macos-or-windows)
+2. Accessing only remote repositories outside the private company network (GitHub.com, GitLab.com, etc.), an example is in the section
+   at the [bottom](#accessing-only-remote-repositories-outside-the-private-network-on-macos-or-windows) of this page
+3. Accessing private remote server and remote public repositories outside the private network.
 
 All examples cover both macOS and Windows OS.
 
-### Two or more remote repositories inside and outside the LANL Network
+### Two or more remote repositories inside and outside the private Network
 
-The following subsections are based on this [link](https://blog.gitguardian.com/8-easy-steps-to-set-up-multiple-git-accounts/"target="_new). Below are key points and examples of `.gitconfig` files. This solution works with two separate workspaces: one for **personal** repositories and another for **work** repositories. However, there is no limitation on adding more complicated structures with more accounts-repositories.
+The following subsections are based on this [link](https://blog.gitguardian.com/8-easy-steps-to-set-up-multiple-git-accounts/). Below are key points and examples of `.gitconfig` files. This solution works with two separate workspaces: one for **personal** repositories and another for **work** repositories. However, there is no limitation on adding more complicated structures with more accounts-repositories.
 
 Initially, create a folder and file structure (as an example). In the `personal_rep` and `work_rep`, there are new `.gitconfigs` for each directory.
 
@@ -205,13 +195,13 @@ Next subsections show content of all `.gitconfig` files.
 
 #### Git config files at macOS
 
-The `.gitconfig` file in the home directory includes content added by Git and/or Git GUI client, as well as additional lines from the examples provided in this section. In this example, we assume that the `work_rep` directory contains LANL GitLab repositories, while the `personal_rep` directory contains all other repositories outside the LANL network. The following pairs of lines tell Git which `.gitconfig` file to use when performing Git operations inside either `work_rep` or `personal_rep`. These commands could be for a variety of operations such as cloning, committing, pushing/pulling, and more:
+The `.gitconfig` file in the home directory includes content added by Git and/or Git GUI client, as well as additional lines from the examples provided in this section. In this example, we assume that the `work_rep` directory contains work GitLab repositories, while the `personal_rep` directory contains all other repositories outside the private network. The following pairs of lines tell Git which `.gitconfig` file to use when performing Git operations inside either `work_rep` or `personal_rep`. These commands could be for a variety of operations such as cloning, committing, pushing/pulling, and more:
 
 ```
-[includeIf "gitdir:~/LANL_work/personal_rep/"] # include for all .git projects under personal_rep/ 
-   path = ~/LANL_work/personal_rep/.gitconfig-pers
-[includeIf "gitdir:~/LANL_work/work_rep/"]
-   path = ~/LANL_work/work_rep/.gitconfig-work
+[includeIf "gitdir:~/work/personal_rep/"] # include for all .git projects under personal_rep/ 
+   path = ~/work/personal_rep/.gitconfig-pers
+[includeIf "gitdir:~/work/work_rep/"]
+   path = ~/work/work_rep/.gitconfig-work
 ```
 
 The `personal_rep` folder must contain a `.gitconfig-pers` file with the following content:
@@ -226,10 +216,10 @@ user = "dusankr"
 [core]
 sshCommand = "ssh -i ~/.ssh/private_key"
 
-[https]     # remote repositories outside LANL network are reacheble only trought proxy
-proxy = https://proxyout2.lanl.gov:8080
+[https]     # remote repositories outside private network could be accesible only trought proxy
+proxy = https://proxyout.example.com:8080
 [http]
-proxy = http://proxyout2.lanl.gov:8080
+proxy = http://proxyout.example.com:8080
 ```
 
 In addition, the `work_rep` directory must contain a `.gitconfig-work` file with the following contents:
@@ -237,12 +227,12 @@ In addition, the `work_rep` directory must contain a `.gitconfig-work` file with
 ```
 # work
 [user]
-email = name@lanl.gov
+email = name@email.com
 name = Name or Nickname
 [gitlab]
 user = "name"
 [core]
-sshCommand = "ssh -i ~/.ssh/private_key_for_gitlab.lanl.gov"
+sshCommand = "ssh -i ~/.ssh/private_key_for_private-rep.com"
 ```
 
 These files specify the user's email, name, and GitLab/GitHub username, as well as the SSH keys and proxy settings. By configuring the `.gitconfig` files in this way, Git can automatically switch between the appropriate configuration settings when working on different repositories, making it easier to manage multiple accounts and repositories.
@@ -252,10 +242,10 @@ These files specify the user's email, name, and GitLab/GitHub username, as well 
 Even though Windows OS uses a different path separator, it is necessary to use the path separator from macOS and Linux OS systems `/`.
 
 ```
-[includeIf "gitdir:C:/Users/user_name/work_LANL/personal_rep/"]   
-    path = C:/Users/user_name/work_LANL/personal_rep/.gitconfig-pers
-[includeIf "gitdir:C:/Users/user_name/work_LANL/work_rep/"] 
-    path = C:/Users/user_name/work_LANL/work_rep/.gitconfig-work
+[includeIf "gitdir:C:/Users/user_name/work/personal_rep/"]   
+    path = C:/Users/user_name/work/personal_rep/.gitconfig-pers
+[includeIf "gitdir:C:/Users/user_name/work/work_rep/"] 
+    path = C:/Users/user_name/work/work_rep/.gitconfig-work
  
 [core]      # this command link an OpenSSH client from windows (path could vary)
     sshCommand = "C:/Windows/System32/OpenSSH/ssh.exe"
@@ -273,10 +263,10 @@ user = "dusankr"
 [core]
 sshCommand = "ssh -i C:/Users/user_name/.ssh/private_key"
 
-[https]     # remote repositories outside LANL network are reacheble only trought proxy
-proxy = https://proxyout2.lanl.gov:8080
+[https]     # remote repositories outside private network are reacheble only trought proxy
+proxy = https://proxyout.example.com:8080
 [http]
-proxy = http://proxyout2.lanl.gov:8080
+proxy = http://proxyout.example.com:8080
 ```
 
 Similarly, in the work repository, there should be a `.gitconfig-work` file with the following content:
@@ -284,19 +274,19 @@ Similarly, in the work repository, there should be a `.gitconfig-work` file with
 ```
 # work
 [user]
-email = name@lanl.gov
+email = name@email.com
 name = Name or Nickname
 [gitlab]
 user = "name"
 [core]
-sshCommand = "ssh -i C:/Users/367334/.ssh/kral_id_rsa_gitlab-lanl_win"
+sshCommand = "ssh -i C:/Users/123456/.ssh/kral_id_rsa_name"
 ```
 
-### Accessing Only the LANL GitLab Repository on macOS or Windows
+### Accessing Only the private Repository on macOS or Windows
 
-If you only need to access the LANL GitLab repository, then you can use a single `.gitconfig` file in the `user_dir` directory with the contents of `.gitconfig-work` from the **Git Config Files at macOS** or **Git Config Files at Windows** section.
+If you only need to access some private GitLab repository, then you can use a single `.gitconfig` file in the `user_dir` directory with the contents of `.gitconfig-work` from the **Git Config Files at macOS** or **Git Config Files at Windows** section.
 
-### Accessing Only Remote Repositories Outside the LANL Network on macOS or Windows
+### Accessing Only Remote Repositories Outside the private Network on macOS or Windows
 
 This is similar to the previous section, but instead of using the contents of `.gitconfig-work`, you should use the contents of `.gitconfig-pers` from the **Git Config Files at macOS** or **Git Config Files at Windows** section.
 
@@ -304,7 +294,7 @@ This is similar to the previous section, but instead of using the contents of `.
 
 ## Personal Access Tokens
 
-You can create a personal access token (PAT) in GitLab by following the steps outlined in the [GitLab manual](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html#creating-a-personal-access-token"target="_new). PATs allow Git clients to access remote repositories on GitLab instead of using the user's login and password [^3]. Using a PAT is considered safer than using a login-password combination. Additionally, different tokens can be given different privileges.
+You can create a personal access token (PAT) in GitLab by following the steps outlined in the [GitLab manual](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html#creating-a-personal-access-token"target="_new). PATs allow Git clients to access remote repositories on GitLab instead of using the user's login and password. Using a PAT is considered safer than using a login-password combination. Additionally, different tokens can be given different privileges.
 You can create as many personal access tokens as you need by following these steps:
 
 1. In the upper-right corner, click on your avatar.
@@ -316,50 +306,49 @@ You can create as many personal access tokens as you need by following these ste
    Save your personal access token in a safe location. Once you leave the page, you will no longer be able to access the token.
 
 ### Sourcetree Git GUI client - Token settings
-To use the Sourcetree Git GUI client with GitLab at LANL, you need to follow these steps:
-1. Submit an [OCIC exception](https://fpprod.lanl.gov/MRcgi/MRlogin.pl?PROJECTID=155"target="_new).
-2. Download and install Sourcetree.
-3. Open Sourcetree and navigate to Settings > Accounts > Add
-    * Host: GitLab Enterprise [https://gitlab.lanl.gov/](https://gitlab.lanl.gov/"target="_new)
+To use the Sourcetree Git GUI client with GitLab in private repository server, you need to follow these steps:
+1. Download and install Sourcetree.
+2. Open Sourcetree and navigate to Settings > Accounts > Add
+    * Host: GitLab Enterprise
     * Auth Type: Private Token
     * Username: <username without @ from GitLab user profile>
     * Password: <token>
     * Protocol: HTTPS
-If you need to access remote repositories outside the LANL network, you will need to make some changes to your `.gitconfig` file.
+If you need to access remote repositories outside the private network, you will need to make some changes to your `.gitconfig` file. Or you can set proxy settings directly in Sourcetree for accounts/repositories.
 
 ### Git configuration file with Tokens
-The Git configuration file is usually located in `user_name_folder/.gitconfig`. This file stores various Git settings and Git GUI client settings, and is created during Git/Git GUI client installation.
-If you need to access remote repositories outside the LANL network, you will need to configure your proxy server. There are several ways to do this, but we will show you how to do it using a proxy setting command in your `.gitconfig` file:
+The Git configuration file is usually located in `user_name_folder/.gitconfig`. This file stores 
+various Git settings and Git GUI client settings, and is created during Git/Git GUI client installation.
+If you need to access remote repositories outside the private network, you will need to configure your 
+proxy server. There are several ways to do this, but we will show you how to do it using a proxy setting 
+command in your `.gitconfig` file:
 
 ```
 # Usually, there are other Git and Git GUI client settings
 # Please do NOT delete them if you are not sure what you are doing.
 #
-# This setting configures a proxy for GitHub communication, but not for gitlab.lanl.gov.
+# This setting configures a proxy for GitHub communication, but not for gitlab.company.com.
 # If only "http" or "https" is specified in square brackets, the proxy is applied to all communication.
 [https "https://github.com"]
-    proxy = https://proxyout2.lanl.gov:8080
-[https "https://gitlab.lanl.gov/"]
+    proxy = https://proxyout.example.com:8080
+[https "https://gitlab.company.com/"]
     proxy =
 
-[http "https://github.com"]    # https in github link is not mistake
-    proxy = http://proxyout2.lanl.gov:8080
-[http "https://gitlab.lanl.gov/"]
+[http "https://github.com"]    # https in github link is not a mistake
+    proxy = http://proxyout.example.com:8080
+[http "https://gitlab.company.cov/"]
     proxy =
 ```
 
 ## Notes
 
-[^1]: When you generate an SSH key, you will be prompted to add an optional passphrase. We strongly recommend that you do so, as this adds an extra layer of security. If someone gains access to your computer, your keys will be compromised unless they are attached to a passphrase.
+[^1]: When you generate the SSH key, you will be prompted to add an optional passphrase. We strongly recommend that you do so, as this adds an extra layer of security. If someone gains access to your computer, your keys will be compromised unless they are attached to a passphrase.
 
-[^2]: If you are using a GUI Git manager like Sourcetree or some other [options](https://git-scm.com/downloads/guis"target="_new), it is possible to save your SSH passphrase directly to the software. This can be a convenient option, but keep in mind that it may pose a security risk if someone gains access to your computer.
-
-[^3]: With the LANL Gitlab server, it is not possible to use a login-password for Git use because users are automatically logged in by reaching the [gitlab.lanl.gov](gitlab.lanl.gov/" target="_new) page. However, with regular Gitlab or Github, it is possible to use a login-password.
+[^2]: If you are using a GUI Git manager like Sourcetree or similar [options](https://git-scm.com/downloads/guis"target="_new), it is possible to save your SSH passphrase directly to the software. This can be a convenient option, but keep in mind that it may pose a security risk if someone gains access to your computer.
 
 [^4]: When naming your SSH key, you can use a format like `name_id_rsa_gitlab_computerID`, where `name` can be your nickname or surname, `id_rsa` indicates the type of key, `gitlab` is optional if you have SSH keys for multiple services, and `computerID` is a simple description of the computer. It is important not to use the same SSH key on multiple computers.
 
 [^5]: The ability to create personal access tokens without expiry was deprecated in GitLab 15.4 and is planned for removal in GitLab 16.0. When this ability is removed, existing personal access tokens without an expiry are planned to have an expiry added. Keep this in mind when creating personal access tokens, as they may expire in the future.
 
--->
 
 [Return to the main page](home)

@@ -1,5 +1,5 @@
 # Table of content
-__TOC__
+
 
 # TODO list
 - [x] TODO Describe how to clone repository with CMD/GitBash and SourceTree
@@ -33,7 +33,6 @@ __TOC__
 - [Create or edit wiki pages locally](https://docs.gitlab.com/ee/user/project/wiki/index.html#create-or-edit-wiki-pages-locally) - works without Gollum (Ruby based package for local wiki repository with web based viewer.
 - [Markdown formatting](https://www.markdownguide.org/basic-syntax/)
 - [readme.md file](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax)
-- [GitLab Wiki Markdown formatting](https://gitlab.lanl.gov/help/user/markdown#wiki-specific-markdown)
 - [GitLab Wiki basics 0](https://docs.gitlab.com/ee/user/project/wiki/#enable-or-disable-a-project-wiki)
 - [GitLab Wiki basics 1](https://dev.to/gugurel/gitlab-wiki-page-tips-5f10)
 - [GitLab Wiki basics 2](https://community.opengroup.org/examples/wiki/-/wikis/pages)
@@ -43,14 +42,7 @@ __TOC__
   - GitLab freely hosted static web [pages](https://docs.gitlab.com/ee/user/project/pages/)
 
 
-# LANL GitLab public Projects and Groups
-- [LaTeX tempaltes](https://gitlab.lanl.gov/latex-templates)
-- [Python](https://gitlab.lanl.gov/python/PLUG)
-- [R intro](https://gitlab.lanl.gov/t6/Rintro)
-- [Fundamental Python](https://gitlab.lanl.gov/ic-user-training/fundamental-python-for-ml)
-
-
-# GitLab Link recommendations from Readme.md template uploaded by Jason 
+# GitLab Link recommendations
 
 ## Collaborate with your team
 
