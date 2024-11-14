@@ -76,7 +76,7 @@ and Numpy. It is a data reduction tool for MCNP output for ease of results analy
 
 ## Numjuggler commands description
 - developed by INR-KIT to deal with big MCNP geometries (e.g. ITER reactor)
-- tested on Linux with Python 2.7 and 3.7 (tested on macOS by Dusan Kral, should work in WSL - not tested)
+- tested on Linux with Python 2.7 and 3.7 (tested on macOS and Windows by Dusan Kral)
 - possible to install in "conda environment" with proper libraries (tested by Dusan Kral)
 - necessary packages "six" and "pathlib2" (possible to install from Conda repositories)
 - known bugs and limits:
@@ -86,6 +86,8 @@ and Numpy. It is a data reduction tool for MCNP output for ease of results analy
   - most data cards are ignored with exception for cells and surfaces in tally card
   - material numbers are ignored in tally multiplier
   - cell and surface numbers are ignored in source card
+- in-built help command `> numjuggler -h <command-argument>`
+- install command `>pip install numjuggler`
 
 Nummjuggler is command prompt tool, typical command looks like this:
 ```
@@ -156,22 +158,56 @@ numjuggler --mode merge -m inp2 inp1 > new_input
 - important note: this mode does not affect cells/surfaces/etc. numbers!
 
 ### map file format
-- this is note a mode but optional choice `--map`
+- `--map` is not a mode but optional choice
 - arguments:
   - `c/s/m/u/t` (cell/surface/material/universe/transformation)
   - `[range]` one number or range of numbers
   - `[+-]D` integer, optionally signed
 
-- example with description:
+- map file example with description:
 ```
 c 1 -- 100: +10 # in cells 1-100 is added 10 (increment)
 c 200: 250      # cell number 200 is replaced with 250
 c: 1000         # all other cell numbers are incremented by 1000
 u 0: 10         # universe 0 is renamed to 10
 ```
+- running:
+```
+> numjuggler --map map.txt inp1 > inp
+```
 
-### Other modules
+### Other modules (description available through `> numjuggler --help/-h` command)
 - without proper description
-- `remh` replace cell complement operators `#` with current geometry description?
+- **remh** `> numjuggler --mode remh` replace cell complement operators `#` with current geometry description?!
+- **uexp** `> numjuggler --mode uexp` add u=0 to real-world cells,
+- **wrap** `> numjuggler --mode wrap inp2 > inp3` ensure all lines shorter 80 chars,
+- **rems** `> numjuggler --mode rems i1 > c1` remove extra spaces from original input.
+- **remc**
+- **remrp**
+- **minfo**
+- **split**
+- **mdupl**
+- **matan**
+- **sdupl**
+- **msimp**
+- **extr**
+- **nogq**
+- **count**
+- **nofill**
+- **matinfo**
+- **uinfo**
+- **impinfo**
+- **fillempty**
+- **sinfo**
+- **vsource**
+- **tallies**
+- **addgeom**
+- **remu**
+- **zrotate**
+- **annotate**
+- **getc**
+- **mnew**
+- **combinec**
+
 
 [Return to the main page](home)
